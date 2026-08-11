@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>METRO.OS — Central de Operações</title>
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <!-- =========================================
+         SIDEBAR
+         ========================================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🚇
+            </div>
+
+            <div>
+
+                <h1>METRO.OS</h1>
+
+                <span>
+                    CENTRAL DE OPERAÇÕES
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="#" class="nav-item active">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="#linhas" class="nav-item">
+                <span>━</span>
+                Linhas
+            </a>
+
+            <a href="#trens" class="nav-item">
+                <span>🚆</span>
+                Trens
+            </a>
+
+            <a href="#alertas" class="nav-item">
+                <span>⚠</span>
+                Alertas
+            </a>
+
+        </nav>
+
+
+        <div class="system-status">
+
+            <div class="status-dot"></div>
+
+            <div>
+
+                <strong>
+                    Sistema operacional
+                </strong>
+
+                <span>
+                    Última atualização: agora
+                </span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         CONTEÚDO
+         ========================================= -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    CENTRAL METROVIÁRIA
+                </span>
+
+                <h2>
+                    Visão geral
+                </h2>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <div class="clock" id="clock">
+                    00:00:00
+                </div>
+
+                <label class="search-bar" aria-label="Buscar estação ou trem">
+                    <span>⌕</span>
+                    <input
+                        id="searchInput"
+                        type="text"
+                        placeholder="Buscar estação ou trem"
+                    >
+                </label>
+
+                <div class="operator">
+
+                    <div class="operator-avatar">
+                        OP
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Operador
+                        </strong>
+
+                        <span>
+                            Nível 04
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================================
+             INDICADORES
+             ========================================= -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span>
+                        LINHAS ATIVAS
+                    </span>
+
+                    <div class="stat-icon">
+                        ━
+                    </div>
+
+                </div>
+
+                <strong>
+                    7
+                </strong>
+
+                <small class="positive">
+                    ● Todas operacionais
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span>
+                        ESTAÇÕES
+                    </span>
+
+                    <div class="stat-icon">
+                        🚉
+                    </div>
+
+                </div>
+
+                <strong>
+                    84
+                </strong>
+
+                <small>
+                    82 abertas ao público
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span>
+                        TRENS EM OPERAÇÃO
+                    </span>
+
+                    <div class="stat-icon">
+                        🚆
+                    </div>
+
+                </div>
+
+                <strong>
+                    31
+                </strong>
+
+                <small>
+                    4 em manutenção
+                </small>
+
+            </div>
+
+
+            <div class="stat-card warning-card">
+
+                <div class="stat-top">
+
+                    <span>
+                        ALERTAS
+                    </span>
+
+                    <div class="stat-icon">
+                        ⚠
+                    </div>
+
+                </div>
+
+                <strong>
+                    2
+                </strong>
+
+                <small class="warning">
+                    Requer atenção
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             LINHAS
+             ========================================= -->
+
+        <section
+            class="dashboard-section"
+            id="linhas"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        STATUS OPERACIONAL
+                    </span>
+
+                    <h3>
+                        Linhas do sistema
+                    </h3>
+
+                </div>
+
+                <button
+                    class="refresh-button"
+                    id="refreshButton"
+                >
+                    ↻ Atualizar
+                </button>
+
+            </div>
+
+            <div class="line-filter" id="lineFilter">
+
+                <button
+                    class="filter-button active"
+                    data-line="all"
+                >
+                    TODAS
+                </button>
+
+                <button
+                    class="filter-button"
+                    data-line="1"
+                >
+                    LINHA 01
+                </button>
+
+                <button
+                    class="filter-button"
+                    data-line="2"
+                >
+                    LINHA 02
+                </button>
+
+                <button
+                    class="filter-button"
+                    data-line="3"
+                >
+                    LINHA 03
+                </button>
+
+                <button
+                    class="filter-button"
+                    data-line="4"
+                >
+                    LINHA 04
+                </button>
+
+                <button
+                    class="filter-button"
+                    data-line="5"
+                >
+                    LINHA 05
+                </button>
+
+                <button
+                    class="filter-button"
+                    data-line="6"
+                >
+                    LINHA 06
+                </button>
+
+            </div>
+
+
+            <div class="lines-grid">
+
+
+                <div class="line-card" data-line="1">
+
+                    <div class="line-indicator line-blue"></div>
+
+                    <div class="line-info">
+
+                        <strong>
+                            Linha 01
+                        </strong>
+
+                        <span>
+                            Central — Norte
+                        </span>
+
+                    </div>
+
+                    <div class="line-status online">
+                        OPERACIONAL
+                    </div>
+
+                </div>
+
+
+                <div class="line-card" data-line="2">
+
+                    <div class="line-indicator line-green"></div>
+
+                    <div class="line-info">
+
+                        <strong>
+                            Linha 02
+                        </strong>
+
+                        <span>
+                            Leste — Oeste
+                        </span>
+
+                    </div>
+
+                    <div class="line-status online">
+                        OPERACIONAL
+                    </div>
+
+                </div>
+
+
+                <div class="line-card" data-line="3">
+
+                    <div class="line-indicator line-red"></div>
+
+                    <div class="line-info">
+
+                        <strong>
+                            Linha 03
+                        </strong>
+
+                        <span>
+                            Sul — Centro
+                        </span>
+
+                    </div>
+
+                    <div class="line-status online">
+                        OPERACIONAL
+                    </div>
+
+                </div>
+
+
+                <div class="line-card delayed" data-line="4">
+
+                    <div class="line-indicator line-yellow"></div>
+
+                    <div class="line-info">
+
+                        <strong>
+                            Linha 04
+                        </strong>
+
+                        <span>
+                            Aeroporto — Centro
+                        </span>
+
+                    </div>
+
+                    <div class="line-status attention">
+                        ATRASOS
+                    </div>
+
+                </div>
+
+
+                <div class="line-card" data-line="5">
+
+                    <div class="line-indicator line-purple"></div>
+
+                    <div class="line-info">
+
+                        <strong>
+                            Linha 05
+                        </strong>
+
+                        <span>
+                            Industrial — Norte
+                        </span>
+
+                    </div>
+
+                    <div class="line-status online">
+                        OPERACIONAL
+                    </div>
+
+                </div>
+
+
+                <div class="line-card" data-line="6">
+
+                    <div class="line-indicator line-orange"></div>
+
+                    <div class="line-info">
+
+                        <strong>
+                            Linha 06
+                        </strong>
+
+                        <span>
+                            Centro — Universitária
+                        </span>
+
+                    </div>
+
+                    <div class="line-status online">
+                        OPERACIONAL
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            <aside class="line-detail-panel" id="lineDetailPanel">
+
+                <div class="line-detail-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            LINHA SELECIONADA
+                        </span>
+
+                        <h3 id="detailLineTitle">
+                            Todas as linhas
+                        </h3>
+
+                    </div>
+
+                    <span class="detail-line-status" id="detailLineStatus">
+                        VISÃO GERAL
+                    </span>
+
+                </div>
+
+                <div class="detail-grid">
+
+                    <div>
+                        <span>ROTA</span>
+                        <strong id="detailLineRoute">—</strong>
+                    </div>
+
+                    <div>
+                        <span>TRENS</span>
+                        <strong id="detailLineTrains">—</strong>
+                    </div>
+
+                    <div>
+                        <span>PASSAGEIROS</span>
+                        <strong id="detailLinePassengers">—</strong>
+                    </div>
+
+                    <div>
+                        <span>INCIDENTES</span>
+                        <strong id="detailLineIncidents">—</strong>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- =========================================
+             PAINEL INFERIOR
+             ========================================= -->
+<!-- =========================================
+     MAPA DO SISTEMA
+     ========================================= -->
+
+<section class="dashboard-section metro-map-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                REDE METROVIÁRIA
+            </span>
+
+            <h3>
+                Mapa operacional
+            </h3>
+
+        </div>
+
+        <div class="map-status">
+            ● SISTEMA ONLINE
+        </div>
+
+    </div>
+
+
+    <div class="metro-map">
+
+        <!-- LINHAS -->
+
+        <div class="metro-line vertical-line"></div>
+
+        <div class="metro-line horizontal-line"></div>
+
+        <div class="metro-line diagonal-line-left"></div>
+
+        <div class="metro-line diagonal-line-right"></div>
+
+
+        <!-- ESTAÇÕES -->
+
+
+        <button
+            class="station station-north"
+            data-station="Norte"
+            data-lines="1,3,5"
+        >
+
+            <span class="station-dot"></span>
+
+            <span class="station-name">
+                Norte
+            </span>
+
+        </button>
+
+
+        <button
+            class="station station-west"
+            data-station="Oeste"
+            data-lines="2"
+        >
+
+            <span class="station-dot"></span>
+
+            <span class="station-name">
+                Oeste
+            </span>
+
+        </button>
+
+
+        <button
+            class="station station-central"
+            data-station="Central"
+            data-lines="1,3,4"
+        >
+
+            <span class="station-dot central-dot"></span>
+
+            <span class="station-name">
+                Central
+            </span>
+
+        </button>
+
+
+        <button
+            class="station station-east"
+            data-station="Leste"
+            data-lines="2,5"
+        >
+
+            <span class="station-dot"></span>
+
+            <span class="station-name">
+                Leste
+            </span>
+
+        </button>
+
+
+        <button
+            class="station station-south"
+            data-station="Sul"
+            data-lines="3"
+        >
+
+            <span class="station-dot"></span>
+
+            <span class="station-name">
+                Sul
+            </span>
+
+        </button>
+
+
+        <button
+            class="station station-terminal"
+            data-station="Terminal"
+            data-lines="4,6"
+        >
+
+            <span class="station-dot"></span>
+
+            <span class="station-name">
+                Terminal
+            </span>
+
+        </button>
+
+
+        <!-- TREM -->
+
+        <div
+            class="map-train"
+            id="mapTrain"
+        >
+
+            🚆
+
+        </div>
+
+
+        <!-- LEGENDA -->
+
+        <div class="map-legend">
+
+            <div>
+
+                <span class="legend-dot online"></span>
+
+                Operacional
+
+            </div>
+
+
+            <div>
+
+                <span class="legend-dot warning"></span>
+
+                Atenção
+
+            </div>
+
+
+            <div>
+
+                <span class="legend-dot offline"></span>
+
+                Interrompida
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFORMAÇÕES DA ESTAÇÃO -->
+
+    <div
+        class="station-info"
+        id="stationInfo"
+    >
+
+        <div class="station-info-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    ESTAÇÃO SELECIONADA
+                </span>
+
+                <h3 id="stationTitle">
+                    Nenhuma estação selecionada
+                </h3>
+
+            </div>
+
+            <span
+                class="station-online"
+                id="stationStatus"
+            >
+                —
+            </span>
+
+        </div>
+
+
+        <div class="station-data">
+
+            <div>
+
+                <span>
+                    LOTAÇÃO
+                </span>
+
+                <strong id="stationCapacity">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    PRÓXIMO TREM
+                </span>
+
+                <strong id="stationTrain">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    LINHAS
+                </span>
+
+                <strong id="stationLines">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    OCORRÊNCIAS
+                </span>
+
+                <strong id="stationIncidents">
+                    —
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>  
+
+        <section class="lower-grid">
+
+
+            <!-- TRENS -->
+
+            <div
+                class="panel"
+                id="trens"
+            >
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            FROTA
+                        </span>
+
+                        <h3>
+                            Trens em operação
+                        </h3>
+
+                    </div>
+
+                    <span class="live">
+                        ● AO VIVO
+                    </span>
+
+                </div>
+
+
+                <div class="train-list">
+
+
+                    <button class="train" data-train="T-042" type="button">
+
+                        <div class="train-number">
+                            T-042
+                        </div>
+
+                        <div class="train-route">
+
+                            <strong>
+                                Linha 01
+                            </strong>
+
+                            <span>
+                                Estação Central →
+                                Norte
+                            </span>
+
+                        </div>
+
+                        <div class="train-speed">
+                            47 km/h
+                        </div>
+
+                    </button>
+
+
+                    <button class="train" data-train="T-018" type="button">
+
+                        <div class="train-number">
+                            T-018
+                        </div>
+
+                        <div class="train-route">
+
+                            <strong>
+                                Linha 03
+                            </strong>
+
+                            <span>
+                                São Bento →
+                                República
+                            </span>
+
+                        </div>
+
+                        <div class="train-speed">
+                            38 km/h
+                        </div>
+
+                    </button>
+
+
+                    <button class="train" data-train="T-071" type="button">
+
+                        <div class="train-number">
+                            T-071
+                        </div>
+
+                        <div class="train-route">
+
+                            <strong>
+                                Linha 05
+                            </strong>
+
+                            <span>
+                                Industrial →
+                                Jardim
+                            </span>
+
+                        </div>
+
+                        <div class="train-speed">
+                            52 km/h
+                        </div>
+
+                    </button>
+
+
+                    <button class="train" data-train="T-023" type="button">
+
+                        <div class="train-number">
+                            T-023
+                        </div>
+
+                        <div class="train-route">
+
+                            <strong>
+                                Linha 04
+                            </strong>
+
+                            <span>
+                                Aeroporto →
+                                Centro
+                            </span>
+
+                        </div>
+
+                        <div class="train-speed warning">
+                            21 km/h
+                        </div>
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- ALERTAS -->
+
+            <div
+                class="panel"
+                id="alertas"
+            >
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            OCORRÊNCIAS
+                        </span>
+
+                        <h3>
+                            Alertas recentes
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="alert-list" id="alertList">
+
+
+                    <div class="alert">
+
+                        <div class="alert-icon yellow">
+                            ⚠
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Linha 04 com atrasos
+                            </strong>
+
+                            <span>
+                                6 minutos atrás
+                            </span>
+
+                            <p>
+                                Evento operacional
+                                não especificado.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="alert">
+
+                        <div class="alert-icon red">
+                            !
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Estação Central
+                            </strong>
+
+                            <span>
+                                14 minutos atrás
+                            </span>
+
+                            <p>
+                                Lotação acima do
+                                nível recomendado.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="alert">
+
+                        <div class="alert-icon blue">
+                            i
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Sistema atualizado
+                            </strong>
+
+                            <span>
+                                31 minutos atrás
+                            </span>
+
+                            <p>
+                                Nenhuma ação necessária.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             RODAPÉ
+             ========================================= -->
+
+        <footer>
+
+            <span>
+                METRO.OS — Central de Operações
+            </span>
+
+            <span>
+                Sistema fictício • 2026
+            </span>
+
+        </footer>
+
+
+    </main>
+
+    <div class="notification-stack" id="notificationStack" aria-live="polite"></div>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
